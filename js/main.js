@@ -172,7 +172,9 @@
     });
   }
 
-  /* ── Menù del giorno in PDF (caricato sul Worker Cloudflare, facoltativo) ── */
+  /* ── Menù caricato dal locale sul Worker Cloudflare (PDF o foto) ──
+     Senza Foglio Google diventa il menù del giorno principale e nasconde il menù
+     scritto nella pagina, così non si vedono mai due menù diversi. */
   var api = (window.MENU_API || '').replace(/\/+$/, '');
   var pdfBox = document.getElementById('menu-pdf');
   if (api && pdfBox && window.fetch) {
@@ -180,17 +182,48 @@
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (info) {
         if (!info || !info.exists) return;
-        document.getElementById('menu-pdf-link').href = api + '/menu';
+        var isImage = info.type === 'image';
+        var fileUrl = api + '/menu?v=' + encodeURIComponent(info.updatedAt || '');
         var updated = new Date(info.updatedAt);
-        if (!isNaN(updated)) {
-          var today = updated.toDateString() === new Date().toDateString();
+        var known = !isNaN(updated);
+        var today = known && updated.toDateString() === new Date().toDateString();
+        var title = document.getElementById('menu-pdf-title');
+        var link = document.getElementById('menu-pdf-link');
+
+        link.href = fileUrl;
+        if (known) {
           document.getElementById('menu-pdf-meta').textContent = today
             ? 'Aggiornato oggi alle ' + updated.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
             : 'Aggiornato ' + updated.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         }
+
+        if (sheetUrl) {
+          // Il menù è già scritto dal Foglio Google: il file caricato è un'aggiunta
+          title.textContent = isImage ? 'Il menù di oggi è disponibile anche come foto' : 'Il menù di oggi è disponibile anche in PDF';
+          link.textContent = isImage ? 'Apri la foto' : 'Apri il PDF';
+        } else {
+          pdfBox.classList.add('pdf-box--main');
+          title.textContent = today ? 'Il menù di oggi' : 'L’ultimo menù';
+          link.className = 'btn btn--primary';
+          link.textContent = isImage ? 'Ingrandisci il menù' : (today ? 'Apri il menù di oggi' : 'Apri il menù');
+          if (isImage) {
+            var preview = el('a', 'pdf-box__preview');
+            preview.href = fileUrl;
+            preview.target = '_blank';
+            preview.rel = 'noopener';
+            var img = el('img');
+            img.src = fileUrl;
+            img.alt = 'Il menù del giorno';
+            img.loading = 'lazy';
+            preview.appendChild(img);
+            pdfBox.insertBefore(preview, pdfBox.querySelector('.pdf-box__note'));
+          }
+          var staticMenu = document.querySelector('.menu-card');
+          if (staticMenu) staticMenu.hidden = true;
+        }
         pdfBox.hidden = false;
       })
-      .catch(function () { /* Worker non raggiungibile: il riquadro resta nascosto */ });
+      .catch(function () { /* Worker non raggiungibile: resta il menù scritto nella pagina */ });
   }
 
   /* ── Anno nel piè di pagina ── */

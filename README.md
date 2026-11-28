@@ -8,8 +8,9 @@ Sito di una pagina dell’osteria: menù del giorno, presentazione, orari, conta
 ```
 index.html            la pagina (testi, menù di riserva, contatti)
 css/style.css         stile: colori, font, impaginazione
-js/main.js            menù dal Foglio Google, menu su smartphone, mappa al clic, PDF del menù
-menu-modello.csv      modello da importare nel Foglio Google del menù
+js/main.js            menù caricato dal locale, Foglio Google, menu su smartphone, mappa al clic
+worker/               Worker Cloudflare con la pagina per caricare il menù (istruzioni in worker/ISTRUZIONI.md)
+menu-modello.csv      modello da importare nel Foglio Google del menù (alternativa)
 assets/logo.svg       logo (anche favicon)
 assets/favicon-32.png, assets/apple-touch-icon.png   icone
 assets/og-image.jpg   anteprima quando il link viene condiviso (WhatsApp, Facebook…)
@@ -17,7 +18,17 @@ assets/fonts/         font Jost e Lora ospitati sul sito (licenza SIL OFL)
 .nojekyll             dice a GitHub Pages di pubblicare i file così come sono
 ```
 
-## Come aggiorna il menù il locale: Foglio Google
+## Come aggiorna il menù il locale
+
+**Dal telefono, caricando il PDF (o una foto del foglio).** I ristoratori toccano l’icona «Menù Polpo»,
+scelgono il file e premono «Pubblica il menù». La pagina è protetta da una password che si inserisce una volta sola.
+Sul sito, la sezione «Menù del giorno» mostra il menù caricato con data e ora, al posto dell’elenco scritto nella pagina.
+
+Installazione sul Worker Cloudflare, icona sul telefono e testo da dare al locale: **[worker/ISTRUZIONI.md](worker/ISTRUZIONI.md)**.
+L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
+Se il Worker non risponde, il sito mostra il menù di riserva e tutto il resto funziona normalmente.
+
+### In alternativa: Foglio Google
 
 Il personale aggiorna il menù da un Foglio Google, anche dall’app Fogli sul telefono, senza toccare il sito.
 Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualche minuto.
@@ -39,9 +50,11 @@ Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualch
 - L’asterisco dei prodotti surgelati o abbattuti va nel nome: `Polpo* scottato…`.
 - Non cambiare la prima riga (Categoria, Piatto, Prezzo).
 
-Se il foglio non è collegato o non risponde, il sito mostra il menù di riserva scritto in `index.html`.
+Con il foglio collegato, l’elenco dei piatti viene dal foglio e un eventuale PDF caricato compare come aggiunta.
 
 ### Menù di riserva in `index.html`
+
+Si vede quando non c’è niente di caricato (né PDF né foglio).
 
 In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una riga:
 
@@ -52,13 +65,6 @@ In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una
 - Per aggiungere un piatto copia una riga e cambia nome e prezzo; per toglierlo cancella la riga.
 - L’asterisco dei prodotti surgelati o abbattuti si scrive nel nome (`Polpo* scottato…`): diventa rosso da solo.
 - Colonna 1: antipasti e primi. Colonna 2: secondi e contorni.
-
-### Menù del giorno in PDF (facoltativo)
-
-Se il locale carica il PDF del giorno sul Worker Cloudflare (`https://menu-worker.fedefas-210.workers.dev`),
-sopra il menù compare da solo il riquadro “Il menù di oggi è disponibile anche in PDF”, con l’ora di aggiornamento.
-Se il Worker non risponde il riquadro resta nascosto e il resto della pagina funziona normalmente.
-L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
 
 ## Aggiornare contatti, orari e dati legali
 
