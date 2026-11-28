@@ -1,1 +1,91 @@
-# polpodamor
+# Polpo d’Amor Osteria — sito web
+
+Sito di una pagina dell’osteria: menù del giorno, presentazione, orari, contatti e mappa.
+È un sito statico (HTML + CSS + poco JavaScript, senza librerie né passaggi di build), pensato per GitHub Pages.
+
+## Struttura
+
+```
+index.html            la pagina (testi, menù di riserva, contatti)
+css/style.css         stile: colori, font, impaginazione
+js/main.js            menù dal Foglio Google, menu su smartphone, mappa al clic, PDF del menù
+menu-modello.csv      modello da importare nel Foglio Google del menù
+assets/logo.svg       logo (anche favicon)
+assets/favicon-32.png, assets/apple-touch-icon.png   icone
+assets/og-image.jpg   anteprima quando il link viene condiviso (WhatsApp, Facebook…)
+assets/fonts/         font Jost e Lora ospitati sul sito (licenza SIL OFL)
+.nojekyll             dice a GitHub Pages di pubblicare i file così come sono
+```
+
+## Come aggiorna il menù il locale: Foglio Google
+
+Il personale aggiorna il menù da un Foglio Google, anche dall’app Fogli sul telefono, senza toccare il sito.
+Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualche minuto.
+
+**Preparazione (una volta sola)**
+
+1. Crea un nuovo Foglio Google (es. “Menù Polpo d’Amor”).
+2. **File → Importa → Carica** e scegli `menu-modello.csv` di questo repository → “Sostituisci foglio”.
+   Ottieni tre colonne: **Categoria | Piatto | Prezzo**, una riga per piatto.
+3. **File → Condividi → Pubblica sul web**: scegli il foglio, formato **Valori separati da virgola (.csv)**, poi **Pubblica**. Copia il link.
+4. In `index.html` incolla il link nella riga `window.MENU_SHEET = '';` (tra gli apici) e pubblica la modifica.
+5. **Condividi** il foglio con le persone del locale come *Editor*.
+
+**Ogni giorno (per il personale)**
+
+- Una riga per piatto: Categoria, Piatto, Prezzo (solo il numero: `12` oppure `12,50`).
+- L’ordine delle righe è l’ordine sul sito. Le categorie si creano da sole: basta scriverle (es. “Dolci”).
+- Per togliere un piatto cancella la riga; per aggiungerlo scrivi una riga nuova.
+- L’asterisco dei prodotti surgelati o abbattuti va nel nome: `Polpo* scottato…`.
+- Non cambiare la prima riga (Categoria, Piatto, Prezzo).
+
+Se il foglio non è collegato o non risponde, il sito mostra il menù di riserva scritto in `index.html`.
+
+### Menù di riserva in `index.html`
+
+In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una riga:
+
+```html
+<li class="dish"><span class="dish__name">Alici marinate</span><span class="dish__price">€ 11</span></li>
+```
+
+- Per aggiungere un piatto copia una riga e cambia nome e prezzo; per toglierlo cancella la riga.
+- L’asterisco dei prodotti surgelati o abbattuti si scrive nel nome (`Polpo* scottato…`): diventa rosso da solo.
+- Colonna 1: antipasti e primi. Colonna 2: secondi e contorni.
+
+### Menù del giorno in PDF (facoltativo)
+
+Se il locale carica il PDF del giorno sul Worker Cloudflare (`https://menu-worker.fedefas-210.workers.dev`),
+sopra il menù compare da solo il riquadro “Il menù di oggi è disponibile anche in PDF”, con l’ora di aggiornamento.
+Se il Worker non risponde il riquadro resta nascosto e il resto della pagina funziona normalmente.
+L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
+
+## Aggiornare contatti, orari e dati legali
+
+Telefono, indirizzo, email e orari compaiono in più punti: usa “Trova e sostituisci” su `index.html`.
+
+| Dato | Testo da cercare |
+| --- | --- |
+| Telefono | `765 43 21` e `+390117654321` (link per chiamare) |
+| Indirizzo | `Saluzzo` (testi, mappa e link “Indicazioni stradali”) |
+| Email | `ciao@polpodamor.it` |
+| Orari | `19:00` e `12:30` (sezione contatti, footer, dati strutturati in alto) |
+| Partita IVA | `P.IVA` nel footer |
+
+I link a Instagram e Facebook sono già pronti nel footer, commentati: basta inserire gli indirizzi reali e togliere il commento.
+
+## Pubblicare su GitHub Pages
+
+1. Unisci questo branch in `main`.
+2. Su GitHub: **Settings → Pages → Build and deployment**.
+3. Source: **Deploy from a branch**. Branch: **main**, cartella **/ (root)**. Salva.
+4. Dopo un paio di minuti il sito è online su `https://doublef35.github.io/polpodamor/`.
+
+Se in futuro userete un dominio vostro (es. `www.polpodamor.it`), impostatelo nella stessa pagina di GitHub
+e aggiornate in `index.html` gli indirizzi `https://doublef35.github.io/polpodamor/` (canonical, anteprima social, dati strutturati).
+
+## Note
+
+- I font sono ospitati sul sito: nessuna richiesta a Google Fonts.
+- La mappa di Google si carica solo quando il visitatore preme “Mostra la mappa”, quindi aprendo la pagina non partono cookie di terze parti.
+- Per provarlo in locale: `python3 -m http.server` nella cartella del progetto, poi apri `http://localhost:8000`.
