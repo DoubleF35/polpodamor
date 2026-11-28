@@ -13,7 +13,9 @@
  * Maiuscole, minuscole e spazi non contano.
  */
 
-const SITO = 'https://doublef35.github.io/polpodamor/';
+// Indirizzo del sito (logo, icone, link «Guarda il sito»). Per cambiarlo senza toccare il codice
+// aggiungi al Worker la variabile SITE_URL (es. https://www.polpodamor.it/).
+const SITO_PREDEFINITO = 'https://polpodamor.pages.dev/';
 const MAX_MB = 20;
 const COOKIE = 'polpo_menu';
 const UN_ANNO = 60 * 60 * 24 * 365;
@@ -25,6 +27,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     const method = request.method;
+    const sito = indirizzoSito(env);
 
     if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (path === '/menu/info' && method === 'GET') return info(env);
@@ -32,7 +35,7 @@ export default {
 
     if (path === '/carica' || path.startsWith('/carica/')) {
       if (!env.MENU || !env.UPLOAD_PASSWORD) {
-        return pagina(messaggio('Il caricamento non è ancora configurato', 'Manca il collegamento KV «MENU» oppure la password «UPLOAD_PASSWORD». Vedi ISTRUZIONI.md.'), 500);
+        return pagina(messaggio('Il caricamento non è ancora configurato', 'Manca il collegamento KV «MENU» oppure la password «UPLOAD_PASSWORD». Vedi ISTRUZIONI.md.'), 500, sito);
       }
       const esito = url.searchParams.get('esito');
 
@@ -42,12 +45,12 @@ export default {
       if (path === '/carica') {
         const dentro = await autorizzato(request, env);
         if (method === 'POST') return dentro ? salva(request, env) : vai('/carica?esito=accesso');
-        if (method === 'GET') return pagina(dentro ? await paginaCarica(env, esito) : paginaPassword(esito));
+        if (method === 'GET') return pagina(dentro ? await paginaCarica(env, esito, sito) : paginaPassword(esito), 200, sito);
       }
       return vai('/carica');
     }
 
-    if (path === '/') return Response.redirect(SITO, 302);
+    if (path === '/') return Response.redirect(sito, 302);
     return new Response('Pagina non trovata', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   },
 };
@@ -237,7 +240,12 @@ p{margin:0}
 .aiuto a{color:#5E6364}
 `;
 
-function pagina(contenuto, status = 200) {
+function indirizzoSito(env) {
+  const s = String(env.SITE_URL || SITO_PREDEFINITO).trim();
+  return s.endsWith('/') ? s : s + '/';
+}
+
+function pagina(contenuto, status, sito) {
   const html = `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -246,13 +254,13 @@ function pagina(contenuto, status = 200) {
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-title" content="Menù Polpo">
 <title>Menù Polpo</title>
-<link rel="icon" href="${SITO}assets/favicon-32.png">
-<link rel="apple-touch-icon" href="${SITO}assets/apple-touch-icon.png">
+<link rel="icon" href="${sito}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="${sito}assets/apple-touch-icon.png">
 <style>${STILE}</style>
 </head>
 <body>
 <main>
-<img class="logo" src="${SITO}assets/logo.svg" alt="Polpo d’Amor Osteria" width="96" height="96">
+<img class="logo" src="${sito}assets/logo.svg" alt="Polpo d’Amor Osteria" width="96" height="96">
 ${contenuto}
 </main>
 </body>
@@ -265,7 +273,7 @@ ${contenuto}
       'Referrer-Policy': 'no-referrer',
       'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
-      'Content-Security-Policy': "default-src 'none'; img-src https://doublef35.github.io; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      'Content-Security-Policy': `default-src 'none'; img-src ${new URL(sito).origin}; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
     },
   });
 }
@@ -307,10 +315,10 @@ ${errore}
 </script>`;
 }
 
-async function paginaCarica(env, esito) {
+async function paginaCarica(env, esito, sito) {
   const attuale = await leggiInfo(env);
   const e = ESITI[esito];
-  const messaggioEsito = e ? avviso(e[0], e[1], e[2], esito === 'ok' ? `<a href="${SITO}#menu">Guarda il sito</a>` : '') : '';
+  const messaggioEsito = e ? avviso(e[0], e[1], e[2], esito === 'ok' ? `<a href="${sito}#menu">Guarda il sito</a>` : '') : '';
   const stato = attuale.exists
     ? `Sul sito adesso c’è il menù caricato <strong>${esc(quando(attuale.updatedAt))}</strong>. <a href="/menu" target="_blank">Guardalo</a>`
     : 'Sul sito non c’è ancora nessun menù caricato.';

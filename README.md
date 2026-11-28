@@ -82,15 +82,23 @@ Telefono, indirizzo, email e orari compaiono in più punti: usa “Trova e sosti
 
 I link a Instagram e Facebook sono già pronti nel footer, commentati: basta inserire gli indirizzi reali e togliere il commento.
 
-## Pubblicare su GitHub Pages
+## Pubblicare il sito
 
-1. Unisci questo branch in `main`.
-2. Su GitHub: **Settings → Pages → Build and deployment**.
-3. Source: **Deploy from a branch**. Branch: **main**, cartella **/ (root)**. Salva.
-4. Dopo un paio di minuti il sito è online su `https://doublef35.github.io/polpodamor/`.
+### Cloudflare Pages (consigliato: stesso account del Worker)
 
-Se in futuro userete un dominio vostro (es. `www.polpodamor.it`), impostatelo nella stessa pagina di GitHub
-e aggiornate in `index.html` gli indirizzi `https://doublef35.github.io/polpodamor/` (canonical, anteprima social, dati strutturati).
+1. Prepara uno zip con `index.html`, `css/`, `js/` e `assets/`.
+2. Cloudflare → **Workers & Pages → Create → Pages → Upload assets**.
+3. Nome del progetto: `polpodamor` → trascina lo zip → **Deploy**.
+4. Il sito è online su `https://polpodamor.pages.dev/`. Per aggiornarlo: nel progetto, **Create deployment** e carica il nuovo zip.
+
+Se Cloudflare assegna un indirizzo diverso (o userete un dominio vostro, es. `www.polpodamor.it`),
+aggiornate in `index.html` gli indirizzi `https://polpodamor.pages.dev/` (canonical, anteprima social, dati strutturati)
+e nel Worker aggiungete la variabile `SITE_URL` con il nuovo indirizzo.
+
+### GitHub Pages (in alternativa)
+
+Su GitHub: **Settings → Pages → Deploy from a branch** → branch `main`, cartella **/ (root)** → Save.
+L’indirizzo sarà `https://doublef35.github.io/polpodamor/`: in quel caso aggiornate gli stessi indirizzi.
 
 ## Note
 
