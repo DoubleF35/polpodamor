@@ -6,9 +6,9 @@ Sito di una pagina dell’osteria: menù del giorno, presentazione, orari, conta
 ## Struttura
 
 ```
-index.html            la pagina (testi, menù di riserva, contatti)
+index.html            la pagina (testi, menù del giorno, contatti)
 css/style.css         stile: colori, font, impaginazione
-js/main.js            menù caricato dal locale, Foglio Google, menu su smartphone, mappa al clic
+js/main.js            pulsante del PDF caricato dal locale, Foglio Google, menu su smartphone, mappa al clic
 worker/               Worker Cloudflare con la pagina per caricare il menù (istruzioni in worker/ISTRUZIONI.md)
 menu-modello.csv      modello da importare nel Foglio Google del menù (alternativa)
 assets/logo.svg       logo (anche favicon)
@@ -20,13 +20,15 @@ assets/fonts/         font Jost e Lora ospitati sul sito (licenza SIL OFL)
 
 ## Come aggiorna il menù il locale
 
-**Dal telefono, caricando il PDF (o una foto del foglio).** I ristoratori toccano l’icona «Menù Polpo»,
-scelgono il file e premono «Pubblica il menù». La pagina è protetta da una password che si inserisce una volta sola.
-Sul sito, la sezione «Menù del giorno» mostra il menù caricato con data e ora, al posto dell’elenco scritto nella pagina.
+Il **menù del giorno** che si vede sul sito è quello scritto in `index.html` (vedi più sotto).
+
+**In più, il PDF dal telefono.** I ristoratori toccano l’icona «Menù Polpo», scelgono il PDF (o una foto del foglio)
+e premono «Pubblica il menù». La pagina è protetta da una password che si inserisce una volta sola.
+Sul sito, sopra il menù del giorno, compare il pulsante «Apri il PDF» con data e ora del caricamento.
 
 Installazione sul Worker Cloudflare, icona sul telefono e testo da dare al locale: **[worker/ISTRUZIONI.md](worker/ISTRUZIONI.md)**.
 L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
-Se il Worker non risponde, il sito mostra il menù di riserva e tutto il resto funziona normalmente.
+Se il Worker non risponde, il pulsante semplicemente non compare.
 
 ### In alternativa: Foglio Google
 
@@ -52,9 +54,9 @@ Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualch
 
 Con il foglio collegato, l’elenco dei piatti viene dal foglio e un eventuale PDF caricato compare come aggiunta.
 
-### Menù di riserva in `index.html`
+### Il menù del giorno in `index.html`
 
-Si vede quando non c’è niente di caricato (né PDF né foglio).
+È il menù che si vede sul sito (se non è collegato un Foglio Google).
 
 In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una riga:
 

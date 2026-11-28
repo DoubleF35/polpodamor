@@ -1,7 +1,8 @@
 # Caricare il menù del giorno (PDF o foto)
 
 I ristoratori toccano un’icona sul telefono, scelgono il PDF del menù (o fanno una foto al foglio)
-e premono un pulsante rosso. Il sito mostra subito il menù nella sezione «Menù del giorno», con data e ora.
+e premono un pulsante rosso. Sul sito, sopra il menù del giorno, compare il pulsante «Apri il PDF» con data e ora.
+Il menù del giorno scritto nella pagina resta sempre visibile.
 
 Tutto passa dal Worker Cloudflare `menu-worker` (`worker.js` in questa cartella):
 
@@ -28,7 +29,7 @@ Maiuscole, minuscole e spazi non contano.
    Type: **Secret** · Name: `UPLOAD_PASSWORD` · Value: la password scelta per il locale → *Save*.
 4. **Nuovo codice del Worker.** *Edit code* → cancella tutto → incolla il contenuto di `worker.js` → *Deploy*.
 5. **Prova.** Apri `https://menu-worker.fedefas-210.workers.dev/carica`, inserisci la password, carica un PDF qualsiasi,
-   poi apri il sito: nella sezione Menù deve comparire «Il menù di oggi».
+   poi apri il sito: sopra il menù deve comparire «Il menù di oggi è disponibile anche in PDF».
 
 Se il Worker di prima aveva già un PDF salvato altrove, va ricaricato una volta dalla nuova pagina.
 
@@ -63,8 +64,8 @@ Da stampare e lasciare vicino alla cassa, o da mandare su WhatsApp:
 ## Domande frequenti
 
 - **Hanno caricato il file sbagliato?** Basta caricare quello giusto: il nuovo sostituisce il vecchio.
-- **Va bene una foto?** Sì (JPG o PNG, anche scattata al momento dal telefono). Sul sito la foto si vede direttamente nella pagina.
-- **Un giorno non lo caricano?** Il sito mostra l’ultimo menù con la sua data, per esempio «L’ultimo menù — Aggiornato venerdì 27 novembre».
+- **Va bene una foto?** Sì (JPG o PNG, anche scattata al momento dal telefono). Sul sito si apre dal pulsante «Apri la foto».
+- **Un giorno non lo caricano?** Resta l’ultimo file caricato, con la sua data («Aggiornato venerdì 27 novembre»). Il menù scritto nella pagina non cambia.
 - **Telefono nuovo?** Basta aprire di nuovo la pagina, inserire la password una volta e rimettere l’icona.
 - **Quanto pesa al massimo?** 20 MB, più che sufficienti per un PDF o una foto del telefono.
 - **E se qualcuno scopre la password?** Cambiala su Cloudflare (*Settings* → *Variables and Secrets* → `UPLOAD_PASSWORD`):

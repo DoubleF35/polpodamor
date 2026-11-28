@@ -256,42 +256,6 @@ h2 {
 .pdf-box__text { flex: 1; min-width: 0; }
 .pdf-box__title { font-weight: 500; font-size: 1.125rem; line-height: 1.45; }
 .pdf-box__meta { font-size: .875rem; color: var(--grigio); }
-.pdf-box__note { display: none; }
-
-/* Menù caricato dal locale, mostrato come menù del giorno principale */
-.pdf-box--main {
-  flex-wrap: wrap;
-  gap: 20px 24px;
-  padding: clamp(24px, 4vw, 40px);
-  box-shadow: var(--shadow);
-}
-.pdf-box--main .pdf-box__icon { width: 64px; height: 64px; }
-.pdf-box--main .pdf-box__title {
-  font-family: var(--font-titoli);
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1.25;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--turchese-scuro);
-}
-.pdf-box--main .pdf-box__meta { font-size: 1rem; }
-.pdf-box__preview {
-  display: block;
-  flex-basis: 100%;
-  overflow: hidden;
-  border: 1px solid var(--linea);
-  border-radius: 4px;
-}
-.pdf-box__preview img { width: 100%; height: auto; }
-.pdf-box--main .pdf-box__note {
-  display: block;
-  flex-basis: 100%;
-  padding-top: 16px;
-  border-top: 1px solid var(--linea);
-  font-size: .875rem;
-  color: var(--grigio);
-}
 
 .menu-card {
   padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 72px) clamp(28px, 4.5vw, 56px);
