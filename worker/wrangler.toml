@@ -1,0 +1,12 @@
+# Serve solo a chi pubblica il Worker da terminale con wrangler.
+# Dal sito di Cloudflare non serve: vedi ISTRUZIONI.md.
+name = "menu-worker"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "MENU"
+id = "INSERISCI-QUI-L-ID-DEL-NAMESPACE"
+
+# La password non va mai scritta qui (il repository è pubblico): si imposta con
+#   npx wrangler secret put UPLOAD_PASSWORD

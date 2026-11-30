@@ -6,10 +6,11 @@ Sito di una pagina dell’osteria: menù del giorno, presentazione, orari, conta
 ## Struttura
 
 ```
-index.html            la pagina (testi, menù di riserva, contatti)
+index.html            la pagina (testi, menù del giorno, contatti)
 css/style.css         stile: colori, font, impaginazione
-js/main.js            menù dal Foglio Google, menu su smartphone, mappa al clic, PDF del menù
-menu-modello.csv      modello da importare nel Foglio Google del menù
+js/main.js            pulsante del PDF caricato dal locale, Foglio Google, menu su smartphone, mappa al clic
+worker/               Worker Cloudflare con la pagina per caricare il menù (istruzioni in worker/ISTRUZIONI.md)
+menu-modello.csv      modello da importare nel Foglio Google del menù (alternativa)
 assets/logo.svg       logo (anche favicon)
 assets/favicon-32.png, assets/apple-touch-icon.png   icone
 assets/og-image.jpg   anteprima quando il link viene condiviso (WhatsApp, Facebook…)
@@ -17,7 +18,19 @@ assets/fonts/         font Jost e Lora ospitati sul sito (licenza SIL OFL)
 .nojekyll             dice a GitHub Pages di pubblicare i file così come sono
 ```
 
-## Come aggiorna il menù il locale: Foglio Google
+## Come aggiorna il menù il locale
+
+Il **menù del giorno** che si vede sul sito è quello scritto in `index.html` (vedi più sotto).
+
+**In più, il PDF dal telefono.** I ristoratori toccano l’icona «Menù Polpo», scelgono il PDF (o una foto del foglio)
+e premono «Pubblica il menù». La pagina è protetta da una password che si inserisce una volta sola.
+Sul sito, sopra il menù del giorno, compare il pulsante «Apri il PDF» con data e ora del caricamento.
+
+Installazione sul Worker Cloudflare, icona sul telefono e testo da dare al locale: **[worker/ISTRUZIONI.md](worker/ISTRUZIONI.md)**.
+L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
+Se il Worker non risponde, il pulsante semplicemente non compare.
+
+### In alternativa: Foglio Google
 
 Il personale aggiorna il menù da un Foglio Google, anche dall’app Fogli sul telefono, senza toccare il sito.
 Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualche minuto.
@@ -39,9 +52,11 @@ Il sito legge il foglio a ogni visita: le modifiche compaiono online dopo qualch
 - L’asterisco dei prodotti surgelati o abbattuti va nel nome: `Polpo* scottato…`.
 - Non cambiare la prima riga (Categoria, Piatto, Prezzo).
 
-Se il foglio non è collegato o non risponde, il sito mostra il menù di riserva scritto in `index.html`.
+Con il foglio collegato, l’elenco dei piatti viene dal foglio e un eventuale PDF caricato compare come aggiunta.
 
-### Menù di riserva in `index.html`
+### Il menù del giorno in `index.html`
+
+È il menù che si vede sul sito (se non è collegato un Foglio Google).
 
 In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una riga:
 
@@ -52,13 +67,6 @@ In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una
 - Per aggiungere un piatto copia una riga e cambia nome e prezzo; per toglierlo cancella la riga.
 - L’asterisco dei prodotti surgelati o abbattuti si scrive nel nome (`Polpo* scottato…`): diventa rosso da solo.
 - Colonna 1: antipasti e primi. Colonna 2: secondi e contorni.
-
-### Menù del giorno in PDF (facoltativo)
-
-Se il locale carica il PDF del giorno sul Worker Cloudflare (`https://menu-worker.fedefas-210.workers.dev`),
-sopra il menù compare da solo il riquadro “Il menù di oggi è disponibile anche in PDF”, con l’ora di aggiornamento.
-Se il Worker non risponde il riquadro resta nascosto e il resto della pagina funziona normalmente.
-L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
 
 ## Aggiornare contatti, orari e dati legali
 
@@ -74,15 +82,23 @@ Telefono, indirizzo, email e orari compaiono in più punti: usa “Trova e sosti
 
 I link a Instagram e Facebook sono già pronti nel footer, commentati: basta inserire gli indirizzi reali e togliere il commento.
 
-## Pubblicare su GitHub Pages
+## Pubblicare il sito
 
-1. Unisci questo branch in `main`.
-2. Su GitHub: **Settings → Pages → Build and deployment**.
-3. Source: **Deploy from a branch**. Branch: **main**, cartella **/ (root)**. Salva.
-4. Dopo un paio di minuti il sito è online su `https://doublef35.github.io/polpodamor/`.
+### Cloudflare Pages (consigliato: stesso account del Worker)
 
-Se in futuro userete un dominio vostro (es. `www.polpodamor.it`), impostatelo nella stessa pagina di GitHub
-e aggiornate in `index.html` gli indirizzi `https://doublef35.github.io/polpodamor/` (canonical, anteprima social, dati strutturati).
+1. Prepara uno zip con `index.html`, `css/`, `js/` e `assets/`.
+2. Cloudflare → **Workers & Pages → Create → Pages → Upload assets**.
+3. Nome del progetto: `polpodamor` → trascina lo zip → **Deploy**.
+4. Il sito è online su `https://polpodamor.pages.dev/`. Per aggiornarlo: nel progetto, **Create deployment** e carica il nuovo zip.
+
+Se Cloudflare assegna un indirizzo diverso (o userete un dominio vostro, es. `www.polpodamor.it`),
+aggiornate in `index.html` gli indirizzi `https://polpodamor.pages.dev/` (canonical, anteprima social, dati strutturati)
+e nel Worker aggiungete la variabile `SITE_URL` con il nuovo indirizzo.
+
+### GitHub Pages (in alternativa)
+
+Su GitHub: **Settings → Pages → Deploy from a branch** → branch `main`, cartella **/ (root)** → Save.
+L’indirizzo sarà `https://doublef35.github.io/polpodamor/`: in quel caso aggiornate gli stessi indirizzi.
 
 ## Note
 

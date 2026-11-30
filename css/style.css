@@ -73,6 +73,7 @@ body {
   padding-bottom: var(--bar-h);
 }
 
+[hidden] { display: none !important; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }

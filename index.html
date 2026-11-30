@@ -6,7 +6,7 @@
   <title>Polpo d’Amor Osteria — Cucina di mare a Torino</title>
   <meta name="description" content="Polpo d’Amor è un’osteria di mare a Torino: menù del giorno con antipasti, primi e secondi di pesce. Orari, indirizzo e prenotazioni.">
   <meta name="theme-color" content="#0E5A63">
-  <link rel="canonical" href="https://doublef35.github.io/polpodamor/">
+  <link rel="canonical" href="https://polpodamor.pages.dev/">
 
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -17,8 +17,8 @@
   <meta property="og:site_name" content="Polpo d’Amor Osteria">
   <meta property="og:title" content="Polpo d’Amor Osteria — Cucina di mare a Torino">
   <meta property="og:description" content="Menù del giorno, orari e prenotazioni dell’osteria di mare Polpo d’Amor.">
-  <meta property="og:url" content="https://doublef35.github.io/polpodamor/">
-  <meta property="og:image" content="https://doublef35.github.io/polpodamor/assets/og-image.jpg">
+  <meta property="og:url" content="https://polpodamor.pages.dev/">
+  <meta property="og:image" content="https://polpodamor.pages.dev/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,8 +33,8 @@
     // (File → Condividi → Pubblica sul web → formato CSV). Istruzioni nel README.
     // Finché resta vuoto, la pagina mostra il menù scritto più sotto nell'HTML.
     window.MENU_SHEET = '';
-    // Menù del giorno in PDF (facoltativo): indirizzo del Worker Cloudflare.
-    // Se il Worker non risponde, il riquadro del PDF semplicemente non compare.
+    // PDF DEL MENÙ CARICATO DAL LOCALE: indirizzo del Worker Cloudflare (vedi worker/ISTRUZIONI.md).
+    // Se c'è un PDF compare il pulsante «Apri il PDF»; se il Worker non risponde, il pulsante non compare.
     window.MENU_API = 'https://menu-worker.fedefas-210.workers.dev';
   </script>
 
@@ -43,14 +43,14 @@
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Polpo d’Amor Osteria",
-    "url": "https://doublef35.github.io/polpodamor/",
-    "image": "https://doublef35.github.io/polpodamor/assets/og-image.jpg",
-    "logo": "https://doublef35.github.io/polpodamor/assets/logo.svg",
+    "url": "https://polpodamor.pages.dev/",
+    "image": "https://polpodamor.pages.dev/assets/og-image.jpg",
+    "logo": "https://polpodamor.pages.dev/assets/logo.svg",
     "telephone": "+39 011 765 43 21",
     "email": "ciao@polpodamor.it",
     "servesCuisine": ["Pesce", "Cucina di mare"],
     "priceRange": "€€",
-    "hasMenu": "https://doublef35.github.io/polpodamor/#menu",
+    "hasMenu": "https://polpodamor.pages.dev/#menu",
     "acceptsReservations": true,
     "address": {
       "@type": "PostalAddress",
@@ -110,13 +110,13 @@
           <p class="lead">Cambia ogni giorno, seguendo il mercato e il pescato. Prezzi in euro.</p>
         </header>
 
-        <!-- Compare da solo quando il menù in PDF è caricato sul Worker -->
+        <!-- PDF (o foto) caricato dal locale dalla pagina /carica del Worker: pulsante in più, compare da solo quando c'è -->
         <div class="pdf-box" id="menu-pdf" hidden>
           <span class="pdf-box__icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
           </span>
           <div class="pdf-box__text">
-            <p class="pdf-box__title">Il menù di oggi è disponibile anche in PDF</p>
+            <p class="pdf-box__title" id="menu-pdf-title">Il menù di oggi è disponibile anche in PDF</p>
             <p class="pdf-box__meta" id="menu-pdf-meta">Appena aggiornato</p>
           </div>
           <a class="btn btn--outline" id="menu-pdf-link" href="#menu" target="_blank" rel="noopener">Apri il PDF</a>
@@ -125,8 +125,9 @@
         <div class="menu-card">
           <!--
             COME AGGIORNARE IL MENÙ
-            Il locale aggiorna il menù dal Foglio Google (vedi window.MENU_SHEET in alto e il README):
-            quello che segue è il menù di riserva, mostrato se il foglio non è collegato o non risponde.
+            Questo è il menù del giorno che si vede sul sito.
+            Il PDF caricato dal locale (worker/ISTRUZIONI.md) compare solo come pulsante in più qui sopra.
+            In alternativa i piatti possono arrivare da un Foglio Google (window.MENU_SHEET in alto, istruzioni nel README).
             Ogni piatto è una riga così:
               <li class="dish"><span class="dish__name">Nome del piatto</span><span class="dish__price">€ 12</span></li>
             L'asterisco (*) va scritto direttamente nel nome: viene evidenziato da solo.

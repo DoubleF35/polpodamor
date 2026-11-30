@@ -172,7 +172,8 @@
     });
   }
 
-  /* ── Menù del giorno in PDF (caricato sul Worker Cloudflare, facoltativo) ── */
+  /* ── PDF (o foto) del menù caricato dal locale sul Worker Cloudflare ──
+     Compare come pulsante in più sopra il menù del giorno, che resta sempre quello scritto nella pagina. */
   var api = (window.MENU_API || '').replace(/\/+$/, '');
   var pdfBox = document.getElementById('menu-pdf');
   if (api && pdfBox && window.fetch) {
@@ -180,10 +181,17 @@
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (info) {
         if (!info || !info.exists) return;
-        document.getElementById('menu-pdf-link').href = api + '/menu';
+        var isImage = info.type === 'image';
         var updated = new Date(info.updatedAt);
-        if (!isNaN(updated)) {
-          var today = updated.toDateString() === new Date().toDateString();
+        var known = !isNaN(updated);
+        var today = known && updated.toDateString() === new Date().toDateString();
+        var link = document.getElementById('menu-pdf-link');
+
+        link.href = api + '/menu?v=' + encodeURIComponent(info.updatedAt || '');
+        link.textContent = isImage ? 'Apri la foto' : 'Apri il PDF';
+        document.getElementById('menu-pdf-title').textContent =
+          (today ? 'Il menù di oggi è disponibile anche ' : 'Il menù è disponibile anche ') + (isImage ? 'come foto' : 'in PDF');
+        if (known) {
           document.getElementById('menu-pdf-meta').textContent = today
             ? 'Aggiornato oggi alle ' + updated.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
             : 'Aggiornato ' + updated.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
