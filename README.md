@@ -27,7 +27,7 @@ e premono «Pubblica il menù». La pagina è protetta da una password che si in
 Sul sito, sopra il menù del giorno, compare il pulsante «Apri il PDF» con data e ora del caricamento.
 
 Installazione sul Worker Cloudflare, icona sul telefono e testo da dare al locale: **[worker/ISTRUZIONI.md](worker/ISTRUZIONI.md)**.
-L’indirizzo del Worker si cambia in `index.html`, nella riga `window.MENU_API = …`.
+Il pulsante del PDF è spento finché non installi il nuovo Worker: poi in `index.html`, nella riga `window.MENU_API = ''`, metti tra gli apici `https://menu-worker.fedefas-210.workers.dev`.
 Se il Worker non risponde, il pulsante semplicemente non compare.
 
 ### In alternativa: Foglio Google
@@ -70,13 +70,12 @@ In `index.html` cerca il commento `COME AGGIORNARE IL MENÙ`. Ogni piatto è una
 
 ## Aggiornare contatti, orari e dati legali
 
-Telefono, indirizzo, email e orari compaiono in più punti: usa “Trova e sostituisci” su `index.html`.
+Indirizzo, email e orari compaiono in più punti: usa “Trova e sostituisci” su `index.html`.
 
 | Dato | Testo da cercare |
 | --- | --- |
-| Telefono | `765 43 21` e `+390117654321` (link per chiamare) |
 | Indirizzo | `Saluzzo` (testi, mappa e link “Indicazioni stradali”) |
-| Email | `ciao@polpodamor.it` |
+| Email | `osteriapolpodamor@gmail.com` |
 | Orari | `19:00` e `12:30` (sezione contatti, footer, dati strutturati in alto) |
 | Partita IVA | `P.IVA` nel footer |
 

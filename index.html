@@ -35,7 +35,7 @@
     window.MENU_SHEET = '';
     // PDF DEL MENÙ CARICATO DAL LOCALE: indirizzo del Worker Cloudflare (vedi worker/ISTRUZIONI.md).
     // Se c'è un PDF compare il pulsante «Apri il PDF»; se il Worker non risponde, il pulsante non compare.
-    window.MENU_API = 'https://menu-worker.fedefas-210.workers.dev';
+    window.MENU_API = ''; // da attivare dopo aver installato il nuovo Worker: 'https://menu-worker.fedefas-210.workers.dev'
   </script>
 
   <script type="application/ld+json">
@@ -46,8 +46,7 @@
     "url": "https://polpodamor.pages.dev/",
     "image": "https://polpodamor.pages.dev/assets/og-image.jpg",
     "logo": "https://polpodamor.pages.dev/assets/logo.svg",
-    "telephone": "+39 011 765 43 21",
-    "email": "ciao@polpodamor.it",
+    "email": "osteriapolpodamor@gmail.com",
     "servesCuisine": ["Pesce", "Cucina di mare"],
     "priceRange": "€€",
     "hasMenu": "https://polpodamor.pages.dev/#menu",
@@ -90,10 +89,6 @@
           <li><a href="#osteria">L’osteria</a></li>
           <li><a href="#contatti">Orari e contatti</a></li>
         </ul>
-        <a class="nav__phone" href="tel:+390117654321">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          011 765 43 21
-        </a>
         <a class="btn btn--primary btn--small" href="#contatti">Prenota</a>
       </nav>
     </div>
@@ -197,7 +192,7 @@
           <h2 id="osteria-titolo">Un’osteria semplice, con il mare nel piatto</h2>
           <p>Da Polpo d’Amor la cucina di mare è semplice e genuina. Ogni giorno prepariamo un menù diverso, scegliendo cosa cucinare in base a quello che offre il mercato.</p>
           <p>Il polpo, come suggerisce il nome, è di casa: lo trovi in insalata con patate e olive, nel ragù dei paccheri o scottato con crema di burrata.</p>
-          <a class="btn btn--outline" href="tel:+390117654321">Chiamaci per prenotare</a>
+          <a class="btn btn--outline" href="mailto:osteriapolpodamor@gmail.com?subject=Prenotazione">Scrivici per prenotare</a>
         </div>
 
         <ol class="features">
@@ -219,7 +214,7 @@
             <span class="feature__num" aria-hidden="true">03</span>
             <div>
               <h3 class="feature__title">Prenotazione consigliata</h3>
-              <p>Chiamaci per riservare il tuo tavolo, anche per gruppi e occasioni speciali.</p>
+              <p>Scrivici per riservare il tuo tavolo, anche per gruppi e occasioni speciali.</p>
             </div>
           </li>
         </ol>
@@ -233,7 +228,7 @@
           <header class="section-head">
             <p class="eyebrow eyebrow--light">Orari e contatti</p>
             <h2 id="contatti-titolo">Vieni a trovarci</h2>
-            <p class="lead">Ti aspettiamo in Via Saluzzo 29/F, a Torino. Per prenotare basta una telefonata.</p>
+            <p class="lead">Ti aspettiamo in Via Saluzzo 29/F, a Torino. Per prenotare scrivici una email.</p>
           </header>
 
           <dl class="info">
@@ -243,7 +238,7 @@
             </div>
             <div class="info__item">
               <dt>Prenotazioni</dt>
-              <dd><a href="tel:+390117654321">+39 011 765 43 21</a><br><a href="mailto:ciao@polpodamor.it">ciao@polpodamor.it</a></dd>
+              <dd><a href="mailto:osteriapolpodamor@gmail.com?subject=Prenotazione">osteriapolpodamor@gmail.com</a></dd>
             </div>
             <div class="info__item info__item--wide">
               <dt>Orari</dt>
@@ -258,7 +253,7 @@
           </dl>
 
           <div class="btn-row">
-            <a class="btn btn--primary" href="tel:+390117654321">Chiama ora</a>
+            <a class="btn btn--primary" href="mailto:osteriapolpodamor@gmail.com?subject=Prenotazione">Scrivici una email</a>
             <a class="btn btn--outline-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Saluzzo+29%2FF%2C+10125+Torino" target="_blank" rel="noopener">Indicazioni stradali</a>
           </div>
         </div>
@@ -303,8 +298,7 @@
         <div class="site-footer__col">
           <p class="site-footer__label">Contatti</p>
           <p>Via Saluzzo 29/F, 10125 Torino<br>
-            <a href="tel:+390117654321">+39 011 765 43 21</a><br>
-            <a href="mailto:ciao@polpodamor.it">ciao@polpodamor.it</a></p>
+            <a href="mailto:osteriapolpodamor@gmail.com">osteriapolpodamor@gmail.com</a></p>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Orari</p>
@@ -328,9 +322,9 @@
 
   <!-- Barra azioni rapide (solo smartphone) -->
   <nav class="action-bar" aria-label="Azioni rapide">
-    <a class="action action--primary" href="tel:+390117654321">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Chiama
+    <a class="action action--primary" href="mailto:osteriapolpodamor@gmail.com?subject=Prenotazione">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Scrivi
     </a>
     <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Saluzzo+29%2FF%2C+10125+Torino" target="_blank" rel="noopener">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
